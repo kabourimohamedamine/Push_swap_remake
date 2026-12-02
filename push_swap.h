@@ -8,9 +8,10 @@ typedef struct s_list
     struct s_list *next;
     struct s_list *previous;
 }t_list;
-
+#define I_MAX 2147483647ul
 #define TRUE 1
 #define FALSE 1
+#include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
 char	**ft_split(char const *s, char c);

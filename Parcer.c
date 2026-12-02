@@ -1,9 +1,25 @@
 #include "push_swap.h"
+
+void error()
+{
+    write(2,"ERROR\n",6);
+    exit(1);
+}
+int valid_atoi(char *str)
+{
+    if(!str)
+        return (1);
+    if(!(*str>= '0' && *str <= '9' || *str == '-' || *str == '+'))
+        return (1);
+    return(0);
+}
 int ft_atoi(char *str)
 {
     long res;
     long sign;
 
+    if (valid_atoi(str))
+        error();
     res = 0;
     sign = 1;
     if(*str == '-' || *str == '+')
@@ -13,7 +29,13 @@ int ft_atoi(char *str)
         str++;
     }
     while(*str >= '0' && *str <= '9')
+    {
         res = res * 10 + (*str++ - '0');
+    }
+    if(!(*str >= '0' && *str <= '9') && *str)
+        error();
+    if((res > I_MAX + 1) || (res > I_MAX && sign == 1))
+        error();
     return (res * sign);
 }
 size_t split_counter(char **str)
@@ -56,36 +78,59 @@ int *array_maker(int ac,char **av,size_t *len)
     ft_free_split(new_av,*len);
     return (array);
 }
-int *bubble_sort(int *arr, int n)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-    int swapped = TRUE;
-    int passes = 0;
+	unsigned char	*s;
+	unsigned char	*d;
 
-    while (swapped) 
-    {
-        swapped = FALSE;
-        int j = 0;
-
-        while (j < n - passes - 1) 
-        {
-            if (arr[j] > arr[j + 1])
-            {
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-                swapped = TRUE;
-            }
-            j++;
-        }
-        passes++;
-    }
-    return (arr);
+	d = (unsigned char *)dest;
+	s = (unsigned char *)src;
+	while (n > 0)
+	{
+		*d = *s;
+		d++;
+		s++;
+		n--;
+	}
+	return (dest);
 }
-                                            
+void gsort_copy(const int *src, int *dest, size_t n) 
+{
+    int t;
+    size_t i ;
+    if (!src || !dest || n == 0) 
+        return;
+    ft_memcpy(dest, src, n * sizeof(int));
+    i = 0;
+    while (i < n) 
+    {
+        if (i == 0 || dest[i - 1] <= dest[i])
+            i++;
+        else 
+        {
+            t = dest[i];
+            dest[i] = dest[i - 1];
+            dest[i - 1] = t;
+            i--;
+        }
+    }
+}
+
 t_list *list_maker(int *array,size_t len)
 {
-
+    t_list *stack;
+    size_t i;
+    int *array_copy;
+    
+    stack = NULL;
+    array_copy = malloc(sizeof(int) * len);
+    gsort_copy(array,array_copy,len);
+    while(i < len)
+    {
+        
+    }
 }
+
 t_list *parser(int ac,char **av)
 {
     size_t len;
@@ -93,10 +138,8 @@ t_list *parser(int ac,char **av)
     int *array;
     len = 0;
     array = array_maker(ac,av,&len);
-    printf("%zu\n",len);
     stack = list_maker(array,len);
     return (NULL);
-
 }
 
 int main(int ac,char **av)
