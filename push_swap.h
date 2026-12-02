@@ -9,6 +9,8 @@ typedef struct s_list
     struct s_list *previous;
 }t_list;
 
+#define TRUE 1
+#define FALSE 1
 #include <stdlib.h>
 #include <stdio.h>
 char	**ft_split(char const *s, char c);

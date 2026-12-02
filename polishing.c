@@ -4,6 +4,8 @@ static size_t	ft_strlen(const char *s)
 	size_t	i;
 
 	i = 0;
+	if (!s)
+		return (0);
 	while (s[i])
 		i++;
 	return (i);
@@ -14,7 +16,7 @@ static char	*ft_strdup(const char *s)
 	size_t	i;
 	size_t	len;
 	char	*dest;
-
+	
 	i = 0;
 	len = ft_strlen(s);
 	dest = malloc(sizeof(char) * (len + 1));
@@ -39,13 +41,16 @@ static char	*ft_strjoin(char const *s1, char const *s2)
 	p = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 2));
 	if (!p)
 		return (NULL);
-	while (*s1)
-		p[i++] = *s1++;
+	while (s1[i])
+	{
+		p[i] = s1[i];
+		i++;
+	}
     p[i++] = ' ';
 	while (*s2)
 		p[i++] = *s2++;
 	p[i] = '\0';
-    free((void *)s1);
+	free((void *)s1);
 	return (p);
 }
 char **polished_arg(int ac,char **av)
@@ -54,12 +59,11 @@ char **polished_arg(int ac,char **av)
     char **new_args;
 
     ac--;
-    av++;
     join_arg = NULL;
-    while(ac--)
+    while(ac)
     {
-        join_arg = ft_strjoin(join_arg,*av);
-        av++;
+        join_arg = ft_strjoin(join_arg,av[ac]);
+        ac--;
     }
     new_args = ft_split(join_arg,' ');
     free(join_arg);
