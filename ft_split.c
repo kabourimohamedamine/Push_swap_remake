@@ -35,7 +35,7 @@ static void	ft_free_split(char **d, int j)
 	i = 0;
 	while (i < j)
 	{
-		free(d[j]);
+		free(d[i]);
 		i++;
 	}
 	free(d);

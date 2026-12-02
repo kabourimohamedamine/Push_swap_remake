@@ -1,15 +1,16 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-typedef struct 
+typedef struct s_list
 {
     int value;
     int rank;
-    t_list *next;
-    t_list *previous;
+    struct s_list *next;
+    struct s_list *previous;
 }t_list;
 
 #include <stdlib.h>
+#include <stdio.h>
 char	**ft_split(char const *s, char c);
 char **polished_arg(int ac,char **av);
 #endif

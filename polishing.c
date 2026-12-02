@@ -45,7 +45,7 @@ static char	*ft_strjoin(char const *s1, char const *s2)
 	while (*s2)
 		p[i++] = *s2++;
 	p[i] = '\0';
-    free(s1);
+    free((void *)s1);
 	return (p);
 }
 char **polished_arg(int ac,char **av)

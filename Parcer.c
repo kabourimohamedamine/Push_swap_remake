@@ -27,16 +27,23 @@ size_t split_counter(char **str)
     }
     return (i);
 }
-void free_splited(char **str)
+static void	ft_free_split(char **d, int j)
 {
-    while(*str)
-        free();
-    free(str);
+	int	i;
+
+	i = 0;
+	while (i < j)
+	{
+		free(d[i]);
+		i++;
+	}
+	free(d);
 }
+
 int *array_maker(int ac,char **av)
 {
     int i = 0;
-    int **array;
+    int *array;
     size_t len;
     char **new_av;
 
@@ -48,13 +55,16 @@ int *array_maker(int ac,char **av)
         array[i] = ft_atoi(av[i]);
         i++;
     }
-    
+    ft_free_split(new_av,len);
     return (array);
 }
 t_list *parser(int ac,char **av)
 {
     int *array;
     array = array_maker(ac,av);
+    while(1)
+        printf("%d\n",*array++);
+    return (NULL);
 }
 
 int main(int ac,char **av)
