@@ -1,5 +1,19 @@
 #include "push_swap.h"
 
+t_stack	*stack_dup(t_stack *stack)
+{
+	t_stack	*new;
+
+	new = malloc(sizeof(t_stack));
+	if (!new)
+		return (NULL);
+	new->num = stack->num;
+	new->rank = stack->rank;
+	new->next = stack->next;
+	new->previous = stack->previous;
+	return (new);
+}
+
 t_stack	*swap(t_stack *stack)
 {
 	int	temp_num;
@@ -26,15 +40,68 @@ t_stack	*rrotate(t_stack *stack)
 	return (stack);
 }
 
+t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
+{
+	t_stack	*temp;
+	t_stack	*new;
+
+	if (!*stack_a)
+	{
+		*stack_a = stack_b;
+		stack_b = stack_b->previous;
+		stack_b->next = stack_b->next->next;
+		stack_b->next->previous = stack_b;
+		return (stack_b);
+	}
+	new = stack_dup(stack_b);
+	temp = (*stack_a)->next;
+	(*stack_a)->next = stack_b;
+	(*stack_a)->next->next = temp;
+	stack_b->previous = *stack_a;
+	new = new->previous;
+	new->next = new->next->next;
+	free(stack_b);
+	return (new);
+}
+
+t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
+{
+	t_stack	*temp;
+	t_stack	*new;
+
+	if (!*stack_b)
+	{
+		*stack_b = stack_a;
+		stack_a = stack_a->previous;
+		stack_a->next = stack_a->next->next;
+		stack_a->next->previous = stack_a;
+		return (stack_a);
+	}
+	new = stack_dup(stack_a);
+	temp = (*stack_b)->next;
+	(*stack_b)->next = stack_a;
+	(*stack_b)->next->previous = *stack_b;
+	(*stack_b)->next->next = temp;
+	(*stack_b)->next->next
+	stack_a->previous = *stack_b;
+	new = new->previous;
+	new->next = new->next->next;
+	new->next->previous = new;
+	free(stack_a);
+	return (new);
+}
+
 int	main(void)
 {
 	t_stack *list;
 	t_stack *second;
 	t_stack *third;
+	t_stack *new;
 
 	list = malloc(sizeof(t_stack));
 	second = malloc(sizeof(t_stack));
 	third = malloc(sizeof(t_stack));
+	new = NULL;
 
 	list->num = 10;
 	list->rank = 2;
@@ -48,12 +115,15 @@ int	main(void)
 	third->rank = 3;
 	third->next = list;
 	third->previous = second;
-	printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
-		third->num, third->rank, third->previous->num, third->previous->rank,
-		third->previous->previous->num, third->previous->previous->rank);
-	third = rotate(third);
-	third = rrotate(third);
-	printf("---------------------\n");
+	// printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
+	// 	third->num, third->rank, third->previous->num, third->previous->rank,
+	// 	third->previous->previous->num, third->previous->previous->rank);
+	// third = rotate(third);
+	// third = rrotate(third);
+	// printf("---------------------\n");
+	third = push_b(&new, third);
+	third = push_b(&new, third);
+	// printf("%d || %d\n%d || %d", new->num, new->rank, new->next->num, new->next->rank);
 	printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
 		third->num, third->rank, third->previous->num, third->previous->rank,
 		third->previous->previous->num, third->previous->previous->rank);
