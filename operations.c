@@ -4,6 +4,8 @@ t_stack	*stack_dup(t_stack *stack)
 {
 	t_stack	*new;
 
+	if (!stack)
+		return (NULL);
 	new = malloc(sizeof(t_stack));
 	if (!new)
 		return (NULL);
@@ -47,7 +49,9 @@ t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
 
 	if (!*stack_a)
 	{
-		*stack_a = stack_b;
+		*stack_a = stack_dup(stack_b);
+		(*stack_a)->next = *stack_a;
+		(*stack_a)->previous = *stack_a;
 		stack_b = stack_b->previous;
 		stack_b->next = stack_b->next->next;
 		stack_b->next->previous = stack_b;
@@ -55,14 +59,21 @@ t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
 	}
 	new = stack_dup(stack_b);
 	temp = (*stack_a)->next;
-	(*stack_a)->next = stack_b;
-	(*stack_a)->next->next = temp;
-	stack_b->previous = *stack_a;
+	(*stack_a)->next = stack_dup(stack_b);
+	*stack_a = (*stack_a)->next;
+	(*stack_a)->next = temp;
+	(*stack_a)->previous = temp->previous;
+	temp = *stack_a;
+	(*stack_a) = (*stack_a)->next;
+	(*stack_a)->previous = temp;
+	*stack_a = (*stack_a)->previous;
 	new = new->previous;
 	new->next = new->next->next;
+	new->next->previous = new;
 	free(stack_b);
 	return (new);
 }
+
 
 t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
 {
@@ -71,19 +82,28 @@ t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
 
 	if (!*stack_b)
 	{
-		*stack_b = stack_a;
+		*stack_b = stack_dup(stack_a);
+		(*stack_b)->next = *stack_b;
+		(*stack_b)->previous = *stack_b;
 		stack_a = stack_a->previous;
 		stack_a->next = stack_a->next->next;
 		stack_a->next->previous = stack_a;
 		return (stack_a);
 	}
 	new = stack_dup(stack_a);
+	if (!new)
+		return (NULL);
 	temp = (*stack_b)->next;
-	(*stack_b)->next = stack_a;
-	(*stack_b)->next->previous = *stack_b;
-	(*stack_b)->next->next = temp;
-	(*stack_b)->next->next
-	stack_a->previous = *stack_b;
+	(*stack_b)->next = stack_dup(stack_a);
+	*stack_b = (*stack_b)->next;
+	(*stack_b)->next = temp;
+	(*stack_b)->previous = temp->previous;
+	temp = *stack_b;
+	(*stack_b) = (*stack_b)->next;
+	(*stack_b)->previous = temp;
+	*stack_b = (*stack_b)->previous;
+	if (new && (new == new->next && new == new->previous));
+		return (free(new), NULL);
 	new = new->previous;
 	new->next = new->next->next;
 	new->next->previous = new;
@@ -120,11 +140,22 @@ int	main(void)
 	// 	third->previous->previous->num, third->previous->previous->rank);
 	// third = rotate(third);
 	// third = rrotate(third);
-	// printf("---------------------\n");
-	third = push_b(&new, third);
-	third = push_b(&new, third);
-	// printf("%d || %d\n%d || %d", new->num, new->rank, new->next->num, new->next->rank);
+	printf("---------------------stack_a\n");
 	printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
 		third->num, third->rank, third->previous->num, third->previous->rank,
 		third->previous->previous->num, third->previous->previous->rank);
+	printf("---------------------stack_a\n");
+	third = push_b(&new, third);
+	third = push_b(&new, third);
+	third = push_b(&new, third);
+	// new = push_a(&third, new);
+	// new = push_a(&third, new);
+	// new = push_a(&third, new);
+	// printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
+	// 	third->num, third->rank, third->previous->num, third->previous->rank,
+	// 	third->previous->previous->num, third->previous->previous->rank);
+	printf("---------------------stack_b\n");
+	printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
+		new->num, new->rank, new->previous->num, new->previous->rank,
+		new->previous->previous->num, new->previous->previous->rank);
 }
