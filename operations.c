@@ -47,6 +47,8 @@ t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
 	t_stack	*temp;
 	t_stack	*new;
 
+	if (!stack_b)
+		return (NULL);
 	if (!*stack_a)
 	{
 		*stack_a = stack_dup(stack_b);
@@ -67,8 +69,12 @@ t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
 	(*stack_a) = (*stack_a)->next;
 	(*stack_a)->previous = temp;
 	*stack_a = (*stack_a)->previous;
+	temp = new;
 	new = new->previous;
-	new->next = new->next->next;
+	if (new && new == new->next)
+		return (free(new), NULL);
+	temp->previous = new;
+	new->next = temp->next;
 	new->next->previous = new;
 	free(stack_b);
 	return (new);
@@ -80,6 +86,8 @@ t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
 	t_stack	*temp;
 	t_stack	*new;
 
+	if (!stack_a)
+		return (NULL);
 	if (!*stack_b)
 	{
 		*stack_b = stack_dup(stack_a);
@@ -91,8 +99,6 @@ t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
 		return (stack_a);
 	}
 	new = stack_dup(stack_a);
-	if (!new)
-		return (NULL);
 	temp = (*stack_b)->next;
 	(*stack_b)->next = stack_dup(stack_a);
 	*stack_b = (*stack_b)->next;
@@ -102,10 +108,12 @@ t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
 	(*stack_b) = (*stack_b)->next;
 	(*stack_b)->previous = temp;
 	*stack_b = (*stack_b)->previous;
-	if (new && (new == new->next && new == new->previous));
-		return (free(new), NULL);
+	temp = new;
 	new = new->previous;
-	new->next = new->next->next;
+	if (new && new == new->next)
+		return (free(new), NULL);
+	temp->previous = new;
+	new->next = temp->next;
 	new->next->previous = new;
 	free(stack_a);
 	return (new);
@@ -148,14 +156,23 @@ int	main(void)
 	third = push_b(&new, third);
 	third = push_b(&new, third);
 	third = push_b(&new, third);
-	// new = push_a(&third, new);
-	// new = push_a(&third, new);
-	// new = push_a(&third, new);
-	// printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
-	// 	third->num, third->rank, third->previous->num, third->previous->rank,
-	// 	third->previous->previous->num, third->previous->previous->rank);
+	new = push_a(&third, new);
+	new = push_a(&third, new);
+	new = push_a(&third, new);
+	third = push_b(&new, third);
+	third = push_b(&new, third);
+	third = push_b(&new, third);
+	if (third)
+		printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
+			third->num, third->rank, third->previous->num, third->previous->rank,
+			third->previous->previous->num, third->previous->previous->rank);
+	else
+		printf("%s\n", NULL);
 	printf("---------------------stack_b\n");
-	printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
-		new->num, new->rank, new->previous->num, new->previous->rank,
-		new->previous->previous->num, new->previous->previous->rank);
+	if (new)
+		printf("num: %d || rank: %d\nnum: %d || rank: %d\nnum: %d || rank: %d\n",
+			new->num, new->rank, new->previous->num, new->previous->rank,
+			new->previous->previous->num, new->previous->previous->rank);
+	else
+		printf("%s\n", NULL);
 }
