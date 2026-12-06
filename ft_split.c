@@ -1,4 +1,5 @@
 #include "push_swap.h"
+
 static int	count_word(char const *s, char c)
 {
 	int	i;
@@ -72,8 +73,8 @@ static int	copy(char const *s, char **d, char c, int i)
 
 char	**ft_split(char const *s, char c)
 {
-	int		i;
-	char	**new;
+	int i;
+	char **new;
 
 	i = 0;
 	if (!s)
