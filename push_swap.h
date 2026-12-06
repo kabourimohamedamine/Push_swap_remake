@@ -1,14 +1,13 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-<<<<<<< HEAD
-typedef struct s_list
+typedef struct s_stack
 {
     int value;
     int rank;
-    struct s_list *next;
-    struct s_list *previous;
-}t_list;
+    struct s_stack *next;
+    struct s_stack *previous;
+}t_stack;
 
 typedef struct s_flag
 {
@@ -22,8 +21,8 @@ typedef struct s_flag
 #include <stdlib.h>
 #include <stdio.h>
 char	**ft_split(char const *s, char c);
+t_stack	*swap(t_stack *stack);
 char **polished_arg(int ac,char **av);
-=======
 # include <stdlib.h>
 
 typedef struct s_stack{
@@ -33,5 +32,4 @@ typedef struct s_stack{
     struct s_stack *previous;
 }   t_stack;
 
->>>>>>> lilM
 #endif
