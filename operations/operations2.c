@@ -1,4 +1,5 @@
-t_stack	*helper(t_stack *stack_1, t_stack **stack_2)
+#include "push_swap.h"
+t_list	*helper(t_list *stack_1, t_list **stack_2)
 {
 	if (!stack_1)
 		return (NULL);
@@ -15,10 +16,10 @@ t_stack	*helper(t_stack *stack_1, t_stack **stack_2)
 	return (NULL);
 }
 
-t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
+t_list	*push_a(t_list **stack_a, t_list *stack_b)
 {
-	t_stack	*temp;
-	t_stack	*new;
+	t_list	*temp;
+	t_list	*new;
 
 	if (!stack_b || !*stack_a)
 		return (helper(stack_b, stack_a));
@@ -43,10 +44,10 @@ t_stack	*push_a(t_stack **stack_a, t_stack *stack_b)
 	return (new);
 }
 
-t_stack	*push_b(t_stack **stack_b, t_stack *stack_a)
+t_list	*push_b(t_list **stack_b, t_list *stack_a)
 {
-	t_stack	*temp;
-	t_stack	*new;
+	t_list	*temp;
+	t_list	*new;
 
 	if (!stack_a || !*stack_b)
 		return (helper(stack_a, stack_b));

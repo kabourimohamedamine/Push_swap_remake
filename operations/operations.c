@@ -1,42 +1,42 @@
 #include "push_swap.h"
 
-t_stack	*stack_dup(t_stack *stack)
+t_list	*stack_dup(t_list *stack)
 {
-	t_stack	*new;
+	t_list	*new;
 
 	if (!stack)
 		return (NULL);
-	new = malloc(sizeof(t_stack));
+	new = malloc(sizeof(t_list));
 	if (!new)
 		return (NULL);
-	new->num = stack->num;
+	new->value = stack->value;
 	new->rank = stack->rank;
 	new->next = stack->next;
 	new->previous = stack->previous;
 	return (new);
 }
 
-t_stack	*swap(t_stack *stack)
+t_list	*swap(t_list *stack)
 {
-	int	temp_num;
+	int	temp_value;
 	int	temp_rank;
 
-	temp_num = stack->num;
+	temp_value = stack->value;
 	temp_rank = stack->rank;
-	stack->num = stack->previous->num;
+	stack->value = stack->previous->value;
 	stack->rank = stack->previous->rank;
-	stack->previous->num = temp_num;
+	stack->previous->value = temp_value;
 	stack->previous->rank = temp_rank;
 	return (stack);
 }
 
-t_stack	*rotate(t_stack *stack)
+t_list	*rotate(t_list *stack)
 {
 	stack = stack->next;
 	return (stack);
 }
 
-t_stack	*rrotate(t_stack *stack)
+t_list	*rrotate(t_list *stack)
 {
 	stack = stack->previous;
 	return (stack);
