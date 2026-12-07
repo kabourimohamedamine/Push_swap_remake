@@ -1,5 +1,4 @@
 #include "push_swap.h"
-
 void	error(void)
 {
 	write(2, "ERROR\n", 6);
@@ -86,13 +85,13 @@ int	is_flag(char *arg)
 void	flag_parser(char *arg, t_flag *flag)
 {
 	if (!ft_strcmp(arg, "--simple"))
-		flag->state = 1;
+		flag->state = SIMPLE;
 	else if (!ft_strcmp(arg, "--medium"))
-		flag->state = 2;
+		flag->state = MEDIUM;
 	else if (!ft_strcmp(arg, "--complex"))
-		flag->state = 3;
+		flag->state = COMPLEX;
 	else if (!ft_strcmp(arg, "--adaptive"))
-		flag->state = 0;
+		flag->state = ADAPTIVE;
 	else if (!ft_strcmp(arg, "--bench"))
 		flag->bench = 1;
 }
@@ -108,14 +107,16 @@ int	*array_maker(int ac, char **av, size_t *len, t_flag *flag)
 	new_av = polished_arg(ac, av);
 	*len = split_counter(new_av);
 	array = malloc(sizeof(int) * *len);
-	while (i < *len)
+	while (j < *len)
 	{
+
 		if (is_flag(new_av[j]))
 			flag_parser(new_av[j], flag);
 		else
-			array[i] = ft_atoi(new_av[j++]);
-		i++;
+			array[i++] = ft_atoi(new_av[j]);
+		j++;
 	}
+	*len = i;
 	ft_free_split(new_av, *len);
 	return (array);
 }
@@ -158,23 +159,6 @@ void	gsort_copy(const int *src, int *dest, size_t n)
 	}
 }
 
-// t_list *list_maker(int *array,size_t len)
-// {
-//     t_list *stack;
-//     size_t i;
-//     int *array_copy;
-
-//     stack = NULL;
-//     array_copy = malloc(sizeof(int) * len);
-//     gsort_copy(array,array_copy,len);
-//     while(i < len)
-//     {
-
-//     }
-//     free(array);
-//     free(array_copy);
-// }
-
 void	free_list(t_list *list)
 {
 	t_list	*tmp;
@@ -187,81 +171,34 @@ void	free_list(t_list *list)
 	}
 }
 
-static t_list	*create_node(int value, int rank, t_list *last)
-{
-	t_list	*node;
 
-	node = malloc(sizeof(t_list));
-	if (!node)
-		return (NULL);
-	node->value = value;
-	node->rank = rank;
-	node->next = NULL;
-	node->previous = last;
-	if (last)
-		last->next = node;
-	return (node);
-}
-int	ft_getranks(int array, int *rank)
-{
-	int	i;
 
-	i = 0;
-	while (array != rank[i])
-		i++;
-	return (i + 1);
-}
-static t_list	*build_list(int *array, int *ranks, size_t len)
+void	print_stack(t_list *head)
 {
-	t_list	*head;
-	t_list	*last;
-	t_list	*node;
-	size_t	i;
-
-	head = NULL;
-	last = NULL;
-	i = 0;
-	while (i < len)
+	t_list *temp = head;
+	while (head)
 	{
-		node = create_node(array[i], ft_getranks(array[i], ranks), last);
-		if (!node)
-		{
-			free_list(head);
-			return (NULL);
-		}
-		if (!head)
-			head = node;
-		last = node;
-		i++;
+		printf("value: %d | rank: %d", head->value, head->rank);
+		if (head->previous)
+			printf(" | prev: %d", head->previous->value);
+		else
+			printf(" | prev: none");
+		if (head->next)
+			printf(" | next: %d\n", head->next->value);
+		else
+			printf(" | next: none\n");
+		head = head->next;
+		if(head == temp)
+			break;
 	}
-	if (head)
-	{
-		last->next = head;     // bottom -> top
-		head->previous = last; // top -> bottom
-	}
-	return (head);
 }
 
-t_list	*list_maker(int *array, size_t len)
-{
-	t_list	*stack;
-	int		*array_copy;
 
-	array_copy = malloc(sizeof(int) * len);
-	if (!array_copy)
-		return (NULL);
-	gsort_copy(array, array_copy, len);
-	stack = build_list(array, array_copy, len);
-	free(array_copy);
-	return (stack);
-}
-
-t_list	*parser(int ac, char **av)
+t_list	*parser(int ac, char **av,t_flag *flag)
 {
 	size_t	len;
 	t_list	*stack;
 	int		*array;
-	t_flag	*flag;
 
 	len = 0;
 	array = array_maker(ac, av, &len, flag);
@@ -272,6 +209,6 @@ t_list	*parser(int ac, char **av)
 int	main(int ac, char **av)
 {
 	t_list *stack;
-	stack = parser(ac, av);
-	print_list(stack);
+	t_flag *flag;
+	stack = parser(ac, av,flag);
 }
