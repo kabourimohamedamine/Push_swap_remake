@@ -22,24 +22,48 @@ t_list *make_head(int num,int rank)
     head->previous = NULL;
     return (head);
 }
-t_list *make_node(int num,int rank)
-{
 
+static t_list	*create_node(int num, int rank)
+{
+	t_list	*node;
+
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
+	node->value = num;
+	node->rank = rank;
+	node->next = NULL;
+	node->previous = NULL;
+	return (node);
 }
-t_list *build_list(int *array, int *ranks, int len)
-{
-    int i;
-    t_list *head;
-    t_list *new_node;
 
-    i = 0;
-    head = make_head(array[0],ft_getranks(array[0],ranks));
-    if(!head)
-        return (NULL);
-    while(i <= len)
-    {
-        new_node = make_node(array[i],ft_getranks(array[i],ranks))
-    }
+t_list	*build_list(int *array, int *ranks, int len)
+{
+	t_list	*head;
+	t_list	*current;
+	t_list	*new_node;
+	int		i;
+
+	if (!array || !ranks || len <= 0)
+		return (NULL);
+	head = create_node(array[0], ft_getranks(array[0], ranks));
+	if (!head)
+		return (NULL);
+	current = head;
+	i = 1;
+	while (i < len)
+	{
+		new_node = create_node(array[i], ft_getranks(array[i], ranks));
+		if (!new_node)
+			return (head);
+		current->previous = new_node;
+		new_node->next = current;
+		current = new_node;
+		i++;
+	}
+    head->next = new_node;
+    new_node->previous = head;
+	return (head);
 }
 t_list	*list_maker(int *array, size_t len)
 {

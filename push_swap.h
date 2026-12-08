@@ -24,6 +24,7 @@ typedef struct s_flag
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+void	gsort_copy(const int *src, int *dest, size_t n);
 t_list	*list_maker(int *array, size_t len);
 t_list	*swap(t_list *stack);
 char				**ft_split(char const *s, char c);

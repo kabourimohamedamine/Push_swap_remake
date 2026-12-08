@@ -203,6 +203,7 @@ t_list	*parser(int ac, char **av,t_flag *flag)
 	len = 0;
 	array = array_maker(ac, av, &len, flag);
 	stack = list_maker(array, len);
+	print_stack(stack);
 	return (stack);
 }
 
