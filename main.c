@@ -15,11 +15,16 @@
 int	main(int ac, char **av)
 {
 	t_list	*stack;
+	t_list *stack_b = NULL;
 	t_flag	*flag;
 
 	flag = NULL;
 	stack = parser(ac, av, flag);
 	print_stack(stack);
-	disorder_counter(stack);
+	printf("-----------\n");
+	stack = selection_sort(stack, &stack_b);
+	print_stack(stack);
+	printf("-----------\n");
+	print_stack(stack_b);
 	free_list(stack);
 }

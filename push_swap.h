@@ -60,6 +60,11 @@ t_list				*list_maker(int *array, size_t len);
 t_list				*swap(t_list *stack);
 char				**ft_split(char const *s, char c);
 char				**polished_arg(int ac, char **av);
+void	push_b(t_list **stack_b, t_list **stack_a);
+void	push_a(t_list **stack_a, t_list **stack_b);
+t_list  *selection_sort(t_list *stack_a, t_list **stack_b);
+t_list	*rotate(t_list *stack);
+t_list	*rrotate(t_list *stack);
 
 void				error(void);
 int					valid_atoi(char *str);
