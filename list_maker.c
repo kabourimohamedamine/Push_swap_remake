@@ -63,9 +63,10 @@ t_list	*build_list(int *array, int *ranks, int len)
 	if (!head)
 		return (NULL);
 	current = head;
+	len -= 1;
 	while (len)
 	{
-		new_node = create_node(array[len - 1], ft_getranks(array[len - 1], ranks));
+		new_node = create_node(array[len], ft_getranks(array[len], ranks));
 		if (!new_node)
 			return (head);
 		current->previous = new_node;

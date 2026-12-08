@@ -78,7 +78,7 @@ t_list	*push_a(t_list **stack_a, t_list *stack_b)
 	*stack_a = (*stack_a)->previous;
 	temp = new;
 	new = new->previous;
-	if (new &&new == new->next)
+	if (new && new == new->next)
 		return (free(new), NULL);
 	temp->previous = new;
 	new->next = temp->next;
@@ -106,7 +106,7 @@ t_list	*push_b(t_list **stack_b, t_list *stack_a)
 	*stack_b = (*stack_b)->previous;
 	temp = new;
 	new = new->previous;
-	if (new &&new == new->next)
+	if (new && new == new->next)
 		return (free(new), NULL);
 	temp->previous = new;
 	new->next = temp->next;

@@ -15,15 +15,15 @@
 void	free_list(t_list *list)
 {
 	t_list	*tmp;
-	t_list *head;
-	
+	t_list	*head;
+
 	tmp = NULL;
 	head = list;
 	while (tmp != head)
 	{
 		tmp = list->next;
 		free(list);
-		list = tmp; 
+		list = tmp;
 	}
 }
 

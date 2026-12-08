@@ -17,8 +17,8 @@ int	main(int ac, char **av)
 	t_list	*stack;
 	t_flag	*flag;
 
-    flag = NULL;
+	flag = NULL;
 	stack = parser(ac, av, flag);
-    print_stack(stack);
+	print_stack(stack);
 	free_list(stack);
 }

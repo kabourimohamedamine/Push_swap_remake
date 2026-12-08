@@ -22,7 +22,7 @@ int	valid_atoi(char *str)
 {
 	if (!str)
 		return (1);
-	if (!((*str >= '0' && *str <= '9' )|| *str == '-' || *str == '+'))
+	if (!((*str >= '0' && *str <= '9') || *str == '-' || *str == '+'))
 		return (1);
 	return (0);
 }

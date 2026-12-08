@@ -27,8 +27,8 @@ static void	ft_free_split(char **d, int j)
 
 int	*array_maker(int ac, char **av, size_t *len, t_flag *flag)
 {
-	size_t		j;
-	size_t		i;
+	size_t	j;
+	size_t	i;
 	int		*array;
 	char	**new_av;
 
