@@ -1,5 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:11:06 by mkabouri          #+#    #+#             */
+/*   Updated: 2026/12/08 15:11:41 by mkabouri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_list
 {
@@ -21,12 +37,29 @@ typedef struct s_flag
 # define SIMPLE 1
 # define MEDIUM 2
 # define COMPLEX 3
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
-void	gsort_copy(const int *src, int *dest, size_t n);
-t_list	*list_maker(int *array, size_t len);
-t_list	*swap(t_list *stack);
+
+void				gsort_copy(const int *src, int *dest, size_t n);
+t_list				*list_maker(int *array, size_t len);
+t_list				*swap(t_list *stack);
 char				**ft_split(char const *s, char c);
 char				**polished_arg(int ac, char **av);
+
+void				error(void);
+int					valid_atoi(char *str);
+int					ft_atoi(char *str);
+
+size_t				split_counter(char **str);
+int					ft_strcmp(const char *s1, const char *s2);
+void				*ft_memcpy(void *dest, const void *src, size_t n);
+
+int					is_flag(char *arg);
+void				flag_parser(char *arg, t_flag *flag);
+
+int					*array_maker(int ac, char **av, size_t *len, t_flag *flag);
+void				gsort_copy(const int *src, int *dest, size_t n);
+
+void				free_list(t_list *list);
+void				print_stack(t_list *head);
+
+t_list				*parser(int ac, char **av, t_flag *flag);
 #endif

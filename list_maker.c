@@ -1,26 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   list_maker.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:01:41 by mkabouri          #+#    #+#             */
+/*   Updated: 2026/12/08 15:01:42 by mkabouri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int    ft_getranks(int array, int *rank)
+int	ft_getranks(int array, int *rank)
 {
-    int    i;
+	int	i;
 
-    i = 0;
-    while (array != rank[i])
-        i++;
-    return (i + 1);
+	i = 0;
+	while (array != rank[i])
+		i++;
+	return (i + 1);
 }
-t_list *make_head(int num,int rank)
-{
-    t_list *head;
 
-    head = malloc(sizeof(t_list));
-    if(!head)
-        return (NULL);
-    head->value = num;
-    head->rank = rank;
-    head->next = NULL;
-    head->previous = NULL;
-    return (head);
+t_list	*make_head(int num, int rank)
+{
+	t_list	*head;
+
+	head = malloc(sizeof(t_list));
+	if (!head)
+		return (NULL);
+	head->value = num;
+	head->rank = rank;
+	head->next = NULL;
+	head->previous = NULL;
+	return (head);
 }
 
 static t_list	*create_node(int num, int rank)
@@ -61,10 +74,11 @@ t_list	*build_list(int *array, int *ranks, int len)
 		current = new_node;
 		i++;
 	}
-    head->next = new_node;
-    new_node->previous = head;
+	head->next = new_node;
+	new_node->previous = head;
 	return (head);
 }
+
 t_list	*list_maker(int *array, size_t len)
 {
 	t_list	*stack;
@@ -75,6 +89,7 @@ t_list	*list_maker(int *array, size_t len)
 		return (NULL);
 	gsort_copy(array, array_copy, len);
 	stack = build_list(array, array_copy, len);
+	stack = stack->next;
 	free(array_copy);
 	return (stack);
 }

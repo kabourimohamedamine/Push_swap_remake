@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:02:00 by mkabouri          #+#    #+#             */
+/*   Updated: 2026/12/08 15:10:08 by mkabouri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	count_word(char const *s, char c)
@@ -73,8 +85,8 @@ static int	copy(char const *s, char **d, char c, int i)
 
 char	**ft_split(char const *s, char c)
 {
-	int i;
-	char **new;
+	char	**new;
+	int		i;
 
 	i = 0;
 	if (!s)

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   polishing.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:02:53 by mkabouri          #+#    #+#             */
+/*   Updated: 2026/12/08 15:10:20 by mkabouri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static size_t	ft_strlen(const char *s)
@@ -31,6 +43,7 @@ static char	*ft_strdup(const char *s)
 	dest[i] = '\0';
 	return (dest);
 }
+
 static char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*p;
@@ -54,10 +67,11 @@ static char	*ft_strjoin(char const *s1, char const *s2)
 	free((void *)s1);
 	return (p);
 }
+
 char	**polished_arg(int ac, char **av)
 {
-	char *join_arg;
-	char **new_args;
+	char	*join_arg;
+	char	**new_args;
 
 	ac--;
 	join_arg = NULL;
