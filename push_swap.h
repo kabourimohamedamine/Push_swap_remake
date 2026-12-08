@@ -26,7 +26,7 @@ char **polished_arg(int ac,char **av);
 # include <stdlib.h>
 
 typedef struct s_stack{
-    int num;
+    int value;
     int rank;
     struct s_stack *next;
     struct s_stack *previous;
