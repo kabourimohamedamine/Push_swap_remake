@@ -6,7 +6,7 @@
 /*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:06 by mkabouri          #+#    #+#             */
-/*   Updated: 2026/12/08 15:11:41 by mkabouri         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:22:22 by mkabouri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef struct s_flag
 	int				state;
 	int				bench;
 }					t_flag;
-# define I_MAX 2147483647ul
+# define I_MAX 2147483647l
 # define TRUE 1
 # define FALSE 0
 # define ADAPTIVE 0

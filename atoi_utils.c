@@ -6,7 +6,7 @@
 /*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:10:03 by mkabouri          #+#    #+#             */
-/*   Updated: 2026/12/08 15:10:44 by mkabouri         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:21:59 by mkabouri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	valid_atoi(char *str)
 {
 	if (!str)
 		return (1);
-	if (!(*str >= '0' && *str <= '9' || *str == '-' || *str == '+'))
+	if (!((*str >= '0' && *str <= '9' )|| *str == '-' || *str == '+'))
 		return (1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:10:00 by mkabouri          #+#    #+#             */
-/*   Updated: 2026/12/08 15:10:41 by mkabouri         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:21:08 by mkabouri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ static void	ft_free_split(char **d, int j)
 
 int	*array_maker(int ac, char **av, size_t *len, t_flag *flag)
 {
-	int		j;
-	int		i;
+	size_t		j;
+	size_t		i;
 	int		*array;
 	char	**new_av;
 
