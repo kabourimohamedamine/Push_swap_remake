@@ -1,88 +1,92 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
-// t_list	*push_a(t_list **stack_a, t_list *stack_b)
-// {
-// 	t_list	*temp;
-// 	t_list	*new;
+void	push_a(t_list **stack_a, t_list **stack_b)
+{
+	t_list	*temp;
+	t_list	*temp2;
+	t_list	*temp3;
 
-// 	if (!stack_b || !*stack_a)
-// 		return (helper(stack_b, stack_a));
-// 	new = stack_dup(stack_b);
-// 	temp = (*stack_a)->next;
-// 	(*stack_a)->next = stack_dup(stack_b);
-// 	*stack_a = (*stack_a)->next;
-// 	(*stack_a)->next = temp;
-// 	(*stack_a)->previous = temp->previous;
-// 	temp = *stack_a;
-// 	(*stack_a) = (*stack_a)->next;
-// 	(*stack_a)->previous = temp;
-// 	*stack_a = (*stack_a)->previous;
-// 	temp = new;
-// 	new = new->previous;
-// 	if (new && new == new->next)
-// 		return (free(new), NULL);
-// 	temp->previous = new;
-// 	new->next = temp->next;
-// 	new->next->previous = new;
-// 	free(stack_b);
-// 	return (new);
-// }
+	if (!*stack_b)
+		return ;
+	if (!*stack_a && *stack_b)
+	{
+		temp = *stack_b;
+		*stack_a = temp;
+		*stack_b = (*stack_b)->previous;
+		temp3 = (*stack_b)->next;
+		(*stack_b)->next = temp->next;
+		(*stack_b) = temp->next;
+		(*stack_b)->previous = temp3->previous;
+		(*stack_b) = (*stack_b)->previous;
+		(*stack_a)->next = *stack_a;
+		(*stack_a)->previous = *stack_a;
+	}
+	else if (*stack_a && *stack_b)
+	{
+		temp = *stack_b;
+		temp2 = (*stack_a);
+		(*stack_b) = (*stack_b)->previous;
+		temp3 = (*stack_b)->next;
+		(*stack_b)->next = temp->next;
+		(*stack_b) = temp->next;
+		(*stack_b)->previous = temp3->previous;
+		(*stack_b) = (*stack_b)->previous;
+		temp->previous = temp2;
+		temp->next = temp2->next;
+		temp2 = temp;
+		temp = temp->next;
+		temp->previous = temp2;
+		(*stack_a)->next = temp2;
+		(*stack_a) = (*stack_a)->next;
+	}
+	else if (*stack_a && !*stack_b)
+		*stack_b = NULL;
+	else
+	{
+		*stack_a = NULL;
+		*stack_b = NULL;
+	}
+	return ;
+}
 
 void	push_b(t_list **stack_b, t_list **stack_a)
 {
 	t_list	*temp;
 	t_list	*temp2;
+	t_list	*temp3;
 
+	if (!*stack_a)
+		return ;
 	if (!*stack_b && *stack_a)
 	{
 		temp = *stack_a;
 		*stack_b = temp;
 		*stack_a = (*stack_a)->previous;
+		temp3 = (*stack_a)->next;
 		(*stack_a)->next = temp->next;
-		(*stack_a)->previous = temp->previous;
+		(*stack_a) = temp->next;
+		(*stack_a)->previous = temp3->previous;
+		(*stack_a) = (*stack_a)->previous;
 		(*stack_b)->next = *stack_b;
 		(*stack_b)->previous = *stack_b;
 	}
 	else if (*stack_b && *stack_a)
 	{
 		temp = *stack_a;
-		temp2 = (*stack_b)->next;
-		(*stack_b)->next = temp;
+		temp2 = (*stack_b);
 		(*stack_a) = (*stack_a)->previous;
+		temp3 = (*stack_a)->next;
 		(*stack_a)->next = temp->next;
-		(*stack_a)->previous = temp->previous;
+		(*stack_a) = temp->next;
+		(*stack_a)->previous = temp3->previous;
+		(*stack_a) = (*stack_a)->previous;
+		temp->previous = temp2;
+		temp->next = temp2->next;
+		temp2 = temp;
+		temp = temp->next;
+		temp->previous = temp2;
+		(*stack_b)->next = temp2;
 		(*stack_b) = (*stack_b)->next;
-		(*stack_b)->next = temp2->next;
-		(*stack_b)->previous = temp2->previous;	
-	}
-	else if (*stack_b && !*stack_a)
-		*stack_a = NULL;
-	else
-	{
-		*stack_b = NULL;
-		*stack_a = NULL;
 	}
 	return ;
-}
-
-int		main()
-{
-	t_list *stack_a;
-	t_list *stack_b;
-	t_list *temp;
-
-	stack_b = NULL;
-	stack_a = malloc(sizeof(t_list));
-	temp = malloc(sizeof(t_list));
-	temp->value = 20;
-	temp->rank = 2;
-	temp->next = stack_a;
-	temp->previous = stack_a;
-	stack_a->next = temp;
-	stack_a->value = 10;
-	stack_a->rank = 1;
-	stack_a->previous = temp;
-	// stack_a->next = NULL;
-	push_b(&stack_b, &stack_a);
-	printf("%d\n%d", stack_b->value, stack_b->next->value);
 }

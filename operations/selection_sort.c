@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int  decider(t_list *stack, int rank)
 {
@@ -54,17 +54,18 @@ t_list  *selection_sort(t_list *stack_a, t_list **stack_b)
     highest_rank = rank_fetcher(stack_a);
     while (highest_rank >= i)
     {
-        if (stack_a->rank == highest_rank)
+        if (stack_a->rank == i)
         {
-            stack_a = push_b(stack_b, stack_a);
-            highest_rank--;
+            push_b(stack_b, &stack_a);
+            i++;
         }
-        else if (!decider(stack_a, highest_rank))
+        else if (!decider(stack_a, i))
             stack_a = rotate(stack_a);
         else
             stack_a = rrotate(stack_a);
     }
-    while (*stack_b)
-        *stack_b = push_a(&stack_a, *stack_b);
+    printf("---------------\n");
+    while (--i)
+        push_a(&stack_a, stack_b);
     return (stack_a);
 }

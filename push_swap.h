@@ -1,0 +1,70 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:11:06 by mkabouri          #+#    #+#             */
+/*   Updated: 2026/12/08 15:22:22 by mkabouri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+typedef struct s_list
+{
+	int				value;
+	int				rank;
+	struct s_list	*next;
+	struct s_list	*previous;
+}					t_list;
+
+typedef struct s_flag
+{
+	int				state;
+	int				bench;
+}					t_flag;
+# define I_MAX 2147483647l
+# define TRUE 1
+# define FALSE 0
+# define ADAPTIVE 0
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
+
+void				gsort_copy(const int *src, int *dest, size_t n);
+t_list				*list_maker(int *array, size_t len);
+t_list				*swap(t_list *stack);
+char				**ft_split(char const *s, char c);
+char				**polished_arg(int ac, char **av);
+void	push_b(t_list **stack_b, t_list **stack_a);
+void	push_a(t_list **stack_a, t_list **stack_b);
+t_list  *selection_sort(t_list *stack_a, t_list **stack_b);
+t_list	*rotate(t_list *stack);
+t_list	*rrotate(t_list *stack);
+
+void				error(void);
+int					valid_atoi(char *str);
+int					ft_atoi(char *str);
+
+size_t				split_counter(char **str);
+int					ft_strcmp(const char *s1, const char *s2);
+void				*ft_memcpy(void *dest, const void *src, size_t n);
+
+int					is_flag(char *arg);
+void				flag_parser(char *arg, t_flag *flag);
+
+int					*array_maker(int ac, char **av, size_t *len, t_flag *flag);
+void				gsort_copy(const int *src, int *dest, size_t n);
+
+void				free_list(t_list *list);
+void				print_stack(t_list *head);
+
+t_list				*parser(int ac, char **av, t_flag *flag);
+#endif
