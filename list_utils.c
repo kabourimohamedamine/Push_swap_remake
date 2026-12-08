@@ -6,7 +6,7 @@
 /*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:10:11 by mkabouri          #+#    #+#             */
-/*   Updated: 2026/12/08 15:10:35 by mkabouri         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:29:29 by mkabouri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,15 @@
 void	free_list(t_list *list)
 {
 	t_list	*tmp;
-
-	while (list)
+	t_list *head;
+	
+	tmp = NULL;
+	head = list;
+	while (tmp != head)
 	{
 		tmp = list->next;
 		free(list);
-		list = tmp;
+		list = tmp; 
 	}
 }
 
@@ -40,7 +43,7 @@ void	print_stack(t_list *head)
 			printf(" | next: %d\n", head->next->value);
 		else
 			printf(" | next: none\n");
-		head = head->next;
+		head = head->previous;
 		if (head == temp)
 			break ;
 	}

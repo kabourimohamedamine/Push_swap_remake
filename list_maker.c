@@ -6,7 +6,7 @@
 /*   By: mkabouri <mkabouri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:01:41 by mkabouri          #+#    #+#             */
-/*   Updated: 2026/12/08 15:01:42 by mkabouri         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:21:32 by mkabouri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,24 +55,23 @@ t_list	*build_list(int *array, int *ranks, int len)
 	t_list	*head;
 	t_list	*current;
 	t_list	*new_node;
-	int		i;
 
+	len--;
 	if (!array || !ranks || len <= 0)
 		return (NULL);
-	head = create_node(array[0], ft_getranks(array[0], ranks));
+	head = create_node(array[len], ft_getranks(array[len], ranks));
 	if (!head)
 		return (NULL);
 	current = head;
-	i = 1;
-	while (i < len)
+	while (len)
 	{
-		new_node = create_node(array[i], ft_getranks(array[i], ranks));
+		new_node = create_node(array[len - 1], ft_getranks(array[len - 1], ranks));
 		if (!new_node)
 			return (head);
 		current->previous = new_node;
 		new_node->next = current;
 		current = new_node;
-		i++;
+		len--;
 	}
 	head->next = new_node;
 	new_node->previous = head;
@@ -89,7 +88,7 @@ t_list	*list_maker(int *array, size_t len)
 		return (NULL);
 	gsort_copy(array, array_copy, len);
 	stack = build_list(array, array_copy, len);
-	stack = stack->next;
 	free(array_copy);
+	free(array);
 	return (stack);
 }
