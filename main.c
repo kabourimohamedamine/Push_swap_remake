@@ -20,5 +20,6 @@ int	main(int ac, char **av)
 	flag = NULL;
 	stack = parser(ac, av, flag);
 	print_stack(stack);
+	disorder_counter(stack);
 	free_list(stack);
 }

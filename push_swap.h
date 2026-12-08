@@ -30,6 +30,21 @@ typedef struct s_flag
 	int				state;
 	int				bench;
 }					t_flag;
+
+typedef struct s_moves
+{
+	int sa;
+	int sb;
+	int ss;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+	int pa;
+	int pb;
+}	t_moves;
 # define I_MAX 2147483647l
 # define TRUE 1
 # define FALSE 0
@@ -37,6 +52,8 @@ typedef struct s_flag
 # define SIMPLE 1
 # define MEDIUM 2
 # define COMPLEX 3
+
+int disorder_counter(t_list *stack);
 
 void				gsort_copy(const int *src, int *dest, size_t n);
 t_list				*list_maker(int *array, size_t len);

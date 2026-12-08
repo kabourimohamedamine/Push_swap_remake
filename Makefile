@@ -10,10 +10,10 @@ SRCS = main.c \
        ft_split.c \
        list_maker.c \
        list_utils.c \
-       operatins.c \
        parcer.c \
        polishing.c \
-       str_utils.c
+       str_utils.c \
+       disorder.c
 
 OBJS = $(SRCS:.c=.o)
 
