@@ -30,14 +30,28 @@ t_list	*swap(t_list *stack)
 	return (stack);
 }
 
-t_list	*rotate(t_list *stack)
+int	ra(t_list **stack)
 {
-	stack = stack->next;
-	return (stack);
+	write(1,"ra\n",3);
+	*stack = (*stack)->previous;
+	return (1);
+}
+int	rb(t_list **stack)
+{
+	write(1,"rb\n",3);
+	*stack = (*stack)->previous;
+	return (1);
 }
 
-t_list	*rrotate(t_list *stack)
+int	rra(t_list **stack)
 {
-	stack = stack->previous;
-	return (stack);
+	write(1,"rra\n",4);
+	(*stack) = (*stack)->next;
+	return (1);
+}
+int	rrb(t_list **stack)
+{
+	write(1,"rra\n",4);
+	(*stack) = (*stack)->next;
+	return (1);
 }

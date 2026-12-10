@@ -20,5 +20,7 @@ int disorder_counter(t_list *head)
         }
         i_node = i_node->previous;
     }
-    return ((int)((long)mistakes * 1000 / total_pairs));
+    if(total_pairs == 0)
+        return (0);
+    return ((int)((long)mistakes * 10000 / total_pairs));
 }

@@ -1,13 +1,14 @@
 #include "../push_swap.h"
 
-void	push_a(t_list **stack_a, t_list **stack_b)
+int	push_a(t_list **stack_a, t_list **stack_b)
 {
 	t_list	*temp;
 	t_list	*temp2;
 	t_list	*temp3;
 
+	write(1,"pa\n",3);
 	if (!*stack_b)
-		return ;
+		return (0);
 	if (!*stack_a && *stack_b)
 	{
 		temp = *stack_b;
@@ -46,17 +47,18 @@ void	push_a(t_list **stack_a, t_list **stack_b)
 		*stack_a = NULL;
 		*stack_b = NULL;
 	}
-	return ;
+	return (1);
 }
 
-void	push_b(t_list **stack_b, t_list **stack_a)
+int	push_b(t_list **stack_b, t_list **stack_a)
 {
 	t_list	*temp;
 	t_list	*temp2;
 	t_list	*temp3;
 
+	write(1, "pb\n", 3);
 	if (!*stack_a)
-		return ;
+		return (0);
 	if (!*stack_b && *stack_a)
 	{
 		temp = *stack_a;
@@ -88,5 +90,5 @@ void	push_b(t_list **stack_b, t_list **stack_a)
 		(*stack_b)->next = temp2;
 		(*stack_b) = (*stack_b)->next;
 	}
-	return ;
+	return (1);
 }

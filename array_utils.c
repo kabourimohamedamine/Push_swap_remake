@@ -25,7 +25,7 @@ static void	ft_free_split(char **d, int j)
 	free(d);
 }
 
-int	*array_maker(int ac, char **av, size_t *len, t_flag *flag)
+int	*array_maker(int ac, char **av, size_t *len, t_flag **flag)
 {
 	size_t	j;
 	size_t	i;

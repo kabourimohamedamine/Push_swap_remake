@@ -25,16 +25,16 @@ int	is_flag(char *arg)
 	return (0);
 }
 
-void	flag_parser(char *arg, t_flag *flag)
+void	flag_parser(char *arg, t_flag **flag)
 {
 	if (!ft_strcmp(arg, "--simple"))
-		flag->state = SIMPLE;
+		(*flag)->state = SIMPLE;
 	else if (!ft_strcmp(arg, "--medium"))
-		flag->state = MEDIUM;
+		(*flag)->state = MEDIUM;
 	else if (!ft_strcmp(arg, "--complex"))
-		flag->state = COMPLEX;
+		(*flag)->state = COMPLEX;
 	else if (!ft_strcmp(arg, "--adaptive"))
-		flag->state = ADAPTIVE;
+		(*flag)->state = ADAPTIVE;
 	else if (!ft_strcmp(arg, "--bench"))
-		flag->bench = 1;
+		(*flag)->bench = 1;
 }

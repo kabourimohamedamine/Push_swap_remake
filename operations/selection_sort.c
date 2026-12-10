@@ -45,7 +45,7 @@ int  rank_fetcher(t_list *stack)
     return (temp_rank);
 }
 
-t_list  *selection_sort(t_list *stack_a, t_list **stack_b)
+void selection_sort(t_list *stack_a, t_list **stack_b,t_moves **m)
 {
     int highest_rank;
     int i;
@@ -56,16 +56,14 @@ t_list  *selection_sort(t_list *stack_a, t_list **stack_b)
     {
         if (stack_a->rank == i)
         {
-            push_b(stack_b, &stack_a);
+            (*m)->pb += push_b(stack_b, &stack_a);
             i++;
         }
         else if (!decider(stack_a, i))
-            stack_a = rotate(stack_a);
+            (*m)->rra += rra(&stack_a);
         else
-            stack_a = rrotate(stack_a);
+            (*m)->ra = ra(&stack_a);
     }
-    printf("---------------\n");
     while (--i)
-        push_a(&stack_a, stack_b);
-    return (stack_a);
+        (*m)->pa += push_a(&stack_a, stack_b);
 }

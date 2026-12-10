@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror 
 
 SRCS = main.c \
        array_utils.c \
@@ -17,6 +17,8 @@ SRCS = main.c \
        operations/operations.c \
        operations/operations2.c \
        operations/selection_sort.c \
+       bench.c \
+       chunck_sort.c \
 
 OBJS = $(SRCS:.c=.o)
 

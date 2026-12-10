@@ -84,6 +84,17 @@ t_list	*list_maker(int *array, size_t len)
 	t_list	*stack;
 	int		*array_copy;
 
+	if (len == 1)
+	{
+		stack = malloc(sizeof(t_list));
+		if (!stack)
+			return (NULL);
+		stack->value = array[0];
+		stack->rank = 1;
+		stack->next = stack;
+		stack->previous = stack;
+		return (stack);
+	}
 	array_copy = malloc(sizeof(int) * len);
 	if (!array_copy)
 		return (NULL);

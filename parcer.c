@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-t_list	*parser(int ac, char **av, t_flag *flag)
+t_list	*parser(int ac, char **av, t_flag **flag)
 {
 	size_t	len;
 	t_list	*stack;
