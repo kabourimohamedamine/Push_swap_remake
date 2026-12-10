@@ -45,8 +45,8 @@ int	*array_maker(int ac, char **av, size_t *len, t_flag **flag)
 			array[i++] = ft_atoi(new_av[j]);
 		j++;
 	}
-	*len = i;
 	ft_free_split(new_av, *len);
+	*len = i;
 	return (array);
 }
 

@@ -6,7 +6,7 @@ void print_disorder(t_flag *flag)
 
     write(2, "[bench] disorder:  ",20);
     if (flag->dis == 10000)
-        write(1,"100.00%\n",8);
+        write(2,"100.00%\n",8);
     else
     {
         if(flag->dis >= 1000)
@@ -18,7 +18,9 @@ void print_disorder(t_flag *flag)
         a[5] = '%';
         a[6] = '\n';
         a[7] = '\0';
-        write(2,a,7);
+        if(flag->dis >= 1000)
+            write(2,a,1);
+        write(2,a + 1,6);
     }
 
 }
@@ -90,4 +92,5 @@ void print_bench(t_moves *moves, t_flag *flags)
     print_disorder(flags);
     print_algo(flags);
     print_moves(moves);
+    write(2,"\n",1);
 }

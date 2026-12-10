@@ -21,7 +21,7 @@ void	free_list(t_list *list)
 	head = list;
 	while (tmp != head)
 	{
-		tmp = list->next;
+		tmp = list->previous;
 		free(list);
 		list = tmp;
 	}
