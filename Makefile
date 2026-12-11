@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror -g
 
 SRCS = main.c \
        array_utils.c \
@@ -14,9 +14,9 @@ SRCS = main.c \
        polishing.c \
        str_utils.c \
        disorder.c \
-       operations/operations.c \
-       operations/operations2.c \
-       operations/selection_sort.c \
+       operations.c \
+       operations2.c \
+       selection_sort.c \
        bench.c \
        chunck_sort.c \
 
