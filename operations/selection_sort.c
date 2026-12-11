@@ -62,7 +62,7 @@ void selection_sort(t_list *stack_a, t_list **stack_b,t_moves **m)
         else if (!decider(stack_a, i))
             (*m)->rra += rra(&stack_a);
         else
-            (*m)->ra = ra(&stack_a);
+            (*m)->ra += ra(&stack_a);
     }
     while (--i)
         (*m)->pa += push_a(&stack_a, stack_b);

@@ -29,18 +29,16 @@ int get_max(t_list *stack)
 }
 void push_chunk(t_list **stack_a,t_list **stack_b,int min_rank,int max_rank,t_moves **m)
 {
-    int max;
     int pushed;
     int examinated;
     
-    max = get_max(*stack_a);
     pushed = 0;
     examinated = 0;
-    while(pushed < (max_rank - min_rank + 1) && examinated <= max)
+    while(pushed < (max_rank - min_rank + 1) && examinated <= max_rank)
     {
         if((*stack_a)->rank >= min_rank && (*stack_a)->rank <= max_rank)
         {
-            (*m)->pb += push_b(stack_a,stack_b); 
+            (*m)->pb += push_b(stack_b,stack_a); 
             pushed++;
             if ((*stack_b)->rank < (min_rank + max_rank) / 2)
                 (*m)->rb += rb(stack_b);
