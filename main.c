@@ -20,7 +20,7 @@ void	sort_applier(t_list *stack_a,t_list *stack_b,t_moves **moves,t_flag *f)
 	if (f->state == MEDIUM)
 		chunk_sort(stack_a,stack_b,moves);
 	if (f->state == COMPLEX)
-		printf("hello");
+		radix_sort(&stack_a, &stack_b, moves);
 }
 int	main(int ac, char **av)
 {
@@ -38,7 +38,9 @@ int	main(int ac, char **av)
 	*flag = (t_flag){0};
 	stack = parser(ac,av,&flag);
 	flag->dis = disorder_counter(stack);
+	print_stack(stack);
 	sort_applier(stack,stack_b,&moves,flag);
+	print_stack(stack);
 	if(flag->bench)
 		print_bench(moves, flag);
 	free_list(stack);

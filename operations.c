@@ -17,7 +17,7 @@ t_list	*swap(t_list *stack)
 
 int	ra(t_list **stack)
 {
-	if(!stack || !*stack)
+	if(!*stack)
 		return (0);
 	write(1,"ra\n",3);
 	*stack = (*stack)->previous;

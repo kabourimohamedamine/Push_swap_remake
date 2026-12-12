@@ -55,6 +55,7 @@ typedef struct s_moves
 # define MEDIUM 2
 # define COMPLEX 3
 void chunk_sort(t_list *stack_a,t_list *stack_b,t_moves **moves);
+void radix_sort(t_list **stack_a, t_list **stack_b, t_moves **m);
 int disorder_counter(t_list *head);
 void print_bench(t_moves *moves, t_flag *flags);
 

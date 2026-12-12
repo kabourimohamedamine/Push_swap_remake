@@ -45,9 +45,9 @@ int	push_a(t_list **stack_a, t_list **stack_b)
 	int	key;
 
 	key = 0;
-	write(1, "pa\n", 3);
 	if (!*stack_b)
 		return (0);
+	write(1, "pa\n", 3);
 	if (*stack_b == (*stack_b)->next)
 		key = 1;
 	if (!*stack_a && *stack_b)
@@ -64,11 +64,11 @@ int	push_b(t_list **stack_b, t_list **stack_a)
 	int	key;
 
 	key = 0;
+	if (!*stack_a)
+		return (0);
 	write(1, "pb\n", 3);
 	if (*stack_a == (*stack_a)->next)
 		key = 1;
-	if (!*stack_a)
-		return (0);
 	if (!*stack_b && *stack_a)
 		push_helper(stack_b, stack_a);
 	else if (*stack_b && *stack_a)
